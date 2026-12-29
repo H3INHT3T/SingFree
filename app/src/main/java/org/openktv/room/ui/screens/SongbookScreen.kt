@@ -402,7 +402,7 @@ fun SongbookPane(
                 items(tracks, key = { it.id }) { song ->
                     val isCurrent = state.playback.currentSong.id == song.id
                     val isQueued = state.queue.any { it.song.id == song.id }
-                    val isFavorite = state.memberSession.favoriteSongIds.contains(song.id)
+                    val isFavorite = state.favoriteSongIds.contains(song.id)
 
                     SongCueRow(
                         song = song,

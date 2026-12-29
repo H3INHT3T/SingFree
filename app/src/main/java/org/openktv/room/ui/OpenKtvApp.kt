@@ -85,7 +85,7 @@ import org.openktv.room.ui.screens.ArtistsPane
 import org.openktv.room.ui.screens.FoodMenuPane
 import org.openktv.room.ui.screens.LightingControlPane
 import org.openktv.room.ui.screens.OrderTrayAndInvoiceSidePane
-import org.openktv.room.ui.screens.RoomAndMemberPane
+import org.openktv.room.ui.screens.RoomSettingsPane
 import org.openktv.room.ui.screens.SongbookPane
 import org.openktv.room.ui.screens.UpNextQueueSidePane
 import org.openktv.room.ui.theme.OpenKtvTheme
@@ -699,12 +699,12 @@ private fun PrimaryWorkspaceContent(
             onZoneBrightnessChange = viewModel::setZoneBrightness,
             onSelectRgb = viewModel::selectRgbSwatch
         )
-        RoomDestination.ROOM -> RoomAndMemberPane(
+        RoomDestination.ROOM -> RoomSettingsPane(
             state = state,
             strings = strings,
             isExpandedTablet = isExpandedTablet,
-            onSignInMember = viewModel::signInMember,
-            onQueueAllFavorites = viewModel::queueAllMemberFavorites,
+            onQueueAllSaved = viewModel::queueAllSavedSongs,
+            onClearSaved = viewModel::clearSavedSongs,
             onScanTabletDatabase = viewModel::scanTabletDatabaseFolder,
             onPickDatabaseFile = onPickDbFile,
             onUpdateServerFields = viewModel::updateServerEndpoint,

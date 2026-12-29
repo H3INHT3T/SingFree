@@ -264,9 +264,13 @@ class OpenKtvScreenshotTest {
         vm.selectRgbSwatch("amber")
         assertEquals("amber", vm.uiState.value.selectedRgbId)
 
-        // 8. Member Favorites & External .db3 SQLite Catalog Importer (MainSearch + MainArtist + MainItemList + UnitList)
-        vm.queueAllMemberFavorites()
+        // 8. Free On-Device Saved Songs (Zero Accounts / Zero Memberships) & External .db3 SQLite Catalog Importer
+        vm.queueAllSavedSongs()
         assertTrue(vm.uiState.value.queue.size >= 2)
+        vm.toggleFavoriteSong("s-30519")
+        assertTrue(vm.uiState.value.favoriteSongIds.contains("s-30519"))
+        vm.clearSavedSongs()
+        assertTrue(vm.uiState.value.favoriteSongIds.isEmpty())
 
         val tempDbFile = File(appContext.cacheDir, "test_mi7_catalog.db3")
         if (tempDbFile.exists()) tempDbFile.delete()

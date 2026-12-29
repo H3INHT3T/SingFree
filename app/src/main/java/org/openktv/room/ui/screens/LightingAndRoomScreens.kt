@@ -24,10 +24,11 @@ import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
@@ -49,7 +50,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import org.openktv.room.model.AppStrings
 import org.openktv.room.model.ConnectionMode
@@ -245,12 +245,12 @@ fun LightingControlPane(
 }
 
 @Composable
-fun RoomAndMemberPane(
+fun RoomSettingsPane(
     state: RoomUiState,
     strings: AppStrings,
     isExpandedTablet: Boolean,
-    onSignInMember: (String, String, String) -> Unit,
-    onQueueAllFavorites: () -> Unit,
+    onQueueAllSaved: () -> Unit,
+    onClearSaved: () -> Unit,
     onScanTabletDatabase: () -> Unit,
     onPickDatabaseFile: () -> Unit,
     onUpdateServerFields: (String, String, String) -> Unit,
@@ -261,9 +261,6 @@ fun RoomAndMemberPane(
     onToggleDynamicColor: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var memberCode by remember(state.memberSession.memberCode) { mutableStateOf(state.memberSession.memberCode) }
-    var displayName by remember(state.memberSession.displayName) { mutableStateOf(state.memberSession.displayName) }
-    var memberPin by remember { mutableStateOf("") }
     var roomName by remember(state.serverConfig.roomName) { mutableStateOf(state.serverConfig.roomName) }
     var wsUrl by remember(state.serverConfig.endpointUrl) { mutableStateOf(state.serverConfig.endpointUrl) }
     var streamUrl by remember(state.serverConfig.videoStreamBaseUrl) { mutableStateOf(state.serverConfig.videoStreamBaseUrl) }
@@ -358,73 +355,20 @@ fun RoomAndMemberPane(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Person,
+                            imageVector = Icons.Rounded.Favorite,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary
                         )
-                        Text(
-                            text = "${strings.memberCardTitle} (${state.memberSession.favoriteSongIds.size} saved)",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-
-                    if (isExpandedTablet) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            OutlinedTextField(
-                                value = memberCode,
-                                onValueChange = { memberCode = it },
-                                label = { Text("Member ID") },
-                                singleLine = true,
-                                modifier = Modifier.weight(0.32f)
+                        Column {
+                            Text(
+                                text = "${strings.savedSongsCardTitle} (${state.favoriteSongIds.size})",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
-                            OutlinedTextField(
-                                value = displayName,
-                                onValueChange = { displayName = it },
-                                label = { Text("Display Name") },
-                                singleLine = true,
-                                modifier = Modifier.weight(0.4f)
-                            )
-                            OutlinedTextField(
-                                value = memberPin,
-                                onValueChange = { memberPin = it },
-                                label = { Text("PIN") },
-                                singleLine = true,
-                                visualTransformation = PasswordVisualTransformation(),
-                                modifier = Modifier.weight(0.28f)
-                            )
-                        }
-                    } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                OutlinedTextField(
-                                    value = memberCode,
-                                    onValueChange = { memberCode = it },
-                                    label = { Text("Member ID") },
-                                    singleLine = true,
-                                    modifier = Modifier.weight(0.55f)
-                                )
-                                OutlinedTextField(
-                                    value = memberPin,
-                                    onValueChange = { memberPin = it },
-                                    label = { Text("PIN") },
-                                    singleLine = true,
-                                    visualTransformation = PasswordVisualTransformation(),
-                                    modifier = Modifier.weight(0.45f)
-                                )
-                            }
-                            OutlinedTextField(
-                                value = displayName,
-                                onValueChange = { displayName = it },
-                                label = { Text("Display Name") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth()
+                            Text(
+                                text = strings.savedSongsFreeSubtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -434,19 +378,24 @@ fun RoomAndMemberPane(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Button(
-                            onClick = { onSignInMember(memberCode, displayName, memberPin) },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                        ) {
-                            Text(strings.signInMember)
-                        }
-
-                        FilledTonalButton(
-                            onClick = onQueueAllFavorites,
+                            onClick = onQueueAllSaved,
+                            enabled = state.favoriteSongIds.isNotEmpty(),
                             modifier = Modifier.heightIn(min = 48.dp)
                         ) {
                             Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(strings.queueAllFavorites)
+                            Text(strings.queueAllSaved)
+                        }
+
+                        if (state.favoriteSongIds.isNotEmpty()) {
+                            FilledTonalButton(
+                                onClick = onClearSaved,
+                                modifier = Modifier.heightIn(min = 48.dp)
+                            ) {
+                                Icon(Icons.Rounded.DeleteOutline, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text(strings.clearSaved)
+                            }
                         }
                     }
                 }

@@ -25,7 +25,6 @@ import org.openktv.room.model.ConnectionMode
 import org.openktv.room.model.EqPreset
 import org.openktv.room.model.LightZone
 import org.openktv.room.model.LightingPreset
-import org.openktv.room.model.MemberSession
 import org.openktv.room.model.MenuCategory
 import org.openktv.room.model.MenuItem
 import org.openktv.room.model.PlaybackState
@@ -75,11 +74,7 @@ data class RoomUiState(
     val lightZones: List<LightZone> = DemoCatalog.initialLightZones,
     val rgbSwatches: List<RgbSwatch> = DemoCatalog.rgbSwatches,
     val selectedRgbId: String = "jade",
-    val memberSession: MemberSession = MemberSession(
-        memberCode = "M-1042",
-        displayName = "Room Guest",
-        favoriteSongIds = setOf("s-10482", "s-20914")
-    ),
+    val favoriteSongIds: Set<String> = setOf("s-10482", "s-20914"),
     val serverConfig: ServerConfig = ServerConfig(),
     val databaseStatusNote: String = "Built-in multilingual demo catalog active (14 tracks, 6 F&B items)."
 ) {
@@ -102,7 +97,7 @@ data class RoomUiState(
                 val matchesArtist = selectedArtistFilter == null ||
                     song.artist.contains(selectedArtistFilter, ignoreCase = true) ||
                     song.subtitle.contains(selectedArtistFilter, ignoreCase = true)
-                val matchesFav = !favoritesOnly || memberSession.favoriteSongIds.contains(song.id)
+                val matchesFav = !favoritesOnly || favoriteSongIds.contains(song.id)
                 val matchesWordCount = when (selectedWordCountFilter) {
                     null -> true
                     4 -> song.wordCount >= 4
@@ -232,9 +227,7 @@ class RoomViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val savedRoom = dbManager.loadPref("room_name")
             val savedUrl = dbManager.loadPref("ws_url")
-            val savedMember = dbManager.loadPref("member_code") ?: "M-1042"
-            val savedName = dbManager.loadPref("member_name") ?: "Room Guest"
-            val savedFavs = dbManager.loadFavorites(savedMember)
+            val savedFavs = dbManager.loadFavorites()
             val playCounts = dbManager.loadPlayCounts()
 
             _uiState.update { state ->
@@ -246,11 +239,7 @@ class RoomViewModel(
 
                 state.copy(
                     history = mergedHistory.ifEmpty { state.history },
-                    memberSession = state.memberSession.copy(
-                        memberCode = savedMember,
-                        displayName = savedName,
-                        favoriteSongIds = savedFavs ?: state.memberSession.favoriteSongIds
-                    ),
+                    favoriteSongIds = savedFavs ?: state.favoriteSongIds,
                     serverConfig = state.serverConfig.copy(
                         roomName = savedRoom ?: state.serverConfig.roomName,
                         endpointUrl = savedUrl ?: state.serverConfig.endpointUrl
@@ -384,7 +373,7 @@ class RoomViewModel(
             queueId = nextQueueId++,
             song = song,
             isPriority = priorityTop,
-            requestedBy = _uiState.value.memberSession.displayName
+            requestedBy = _uiState.value.serverConfig.roomName
         )
         _uiState.update { state ->
             val updated = if (priorityTop) {
@@ -410,11 +399,11 @@ class RoomViewModel(
         )
     }
 
-    fun queueAllMemberFavorites() {
+    fun queueAllSavedSongs() {
         val state = _uiState.value
-        val favSongs = state.catalog.filter { state.memberSession.favoriteSongIds.contains(it.id) }
+        val favSongs = state.catalog.filter { state.favoriteSongIds.contains(it.id) }
         if (favSongs.isEmpty()) {
-            emitNotice("No saved member favorites yet — tap the heart icon on any song.")
+            emitNotice("No saved songs yet — tap the heart icon on any song.")
             return
         }
         val entries = favSongs.map { song ->
@@ -422,11 +411,19 @@ class RoomViewModel(
                 queueId = nextQueueId++,
                 song = song,
                 isPriority = false,
-                requestedBy = state.memberSession.displayName
+                requestedBy = state.serverConfig.roomName
             )
         }
         _uiState.update { it.copy(queue = it.queue + entries, queuePaneTab = QueuePaneTab.UP_NEXT) }
-        emitNotice("Added ${entries.size} member favorites to Up Next")
+        emitNotice("Added ${entries.size} saved songs to Up Next")
+    }
+
+    fun clearSavedSongs() {
+        _uiState.update { it.copy(favoriteSongIds = emptySet(), favoritesOnly = false) }
+        viewModelScope.launch(Dispatchers.IO) {
+            localDb?.saveFavorites(emptySet())
+        }
+        emitNotice("Cleared saved songs list")
     }
 
     fun promoteQueueItem(queueId: Long) {
@@ -452,15 +449,13 @@ class RoomViewModel(
 
     fun toggleFavoriteSong(songId: String) {
         var updatedSet: Set<String> = emptySet()
-        var memberId = ""
         _uiState.update { state ->
-            val currentFavs = state.memberSession.favoriteSongIds
+            val currentFavs = state.favoriteSongIds
             updatedSet = if (currentFavs.contains(songId)) currentFavs - songId else currentFavs + songId
-            memberId = state.memberSession.memberCode
-            state.copy(memberSession = state.memberSession.copy(favoriteSongIds = updatedSet))
+            state.copy(favoriteSongIds = updatedSet)
         }
         viewModelScope.launch(Dispatchers.IO) {
-            localDb?.saveFavorites(memberId, updatedSet)
+            localDb?.saveFavorites(updatedSet)
         }
     }
 
@@ -743,33 +738,6 @@ class RoomViewModel(
             legacyCmd = "-LIGHTCTRL",
             payload = mapOf("Value" to swatchId)
         )
-    }
-
-    fun signInMember(memberCode: String, displayName: String, passwordPin: String = "") {
-        if (displayName.isBlank() && memberCode.isBlank()) return
-        val cleanCode = memberCode.ifBlank { "M-1042" }.trim()
-        val cleanName = displayName.ifBlank { "Member $cleanCode" }.trim()
-        viewModelScope.launch(Dispatchers.IO) {
-            localDb?.savePref("member_code", cleanCode)
-            localDb?.savePref("member_name", cleanName)
-            val storedFavs = localDb?.loadFavorites(cleanCode)
-            _uiState.update {
-                it.copy(
-                    memberSession = it.memberSession.copy(
-                        memberCode = cleanCode,
-                        displayName = cleanName,
-                        isSignedIn = true,
-                        favoriteSongIds = storedFavs ?: it.memberSession.favoriteSongIds
-                    )
-                )
-            }
-            wsClient.sendAction(
-                action = "member_login",
-                legacyCmd = "-CTRL",
-                payload = mapOf("memberCode" to cleanCode, "hasPin" to passwordPin.isNotEmpty().toString())
-            )
-            emitNotice("Signed in as $cleanName ($cleanCode)")
-        }
     }
 
     fun importExternalDatabaseUri(uri: Uri) {

@@ -22,11 +22,11 @@ data class ImportedDatabaseResult(
 
 /**
  * Persistent on-device SQLite storage for song play history, popular rankings,
- * member accounts/favorites, and optional import of external `.db3` / `.sqlite`
+ * free local saved songs, and optional import of external `.db3` / `.sqlite`
  * KTV songbook (`MainSearch`) and F&B menu (`MainItemList`) databases.
  */
 class LocalDatabaseManager(private val appContext: Context) :
-    SQLiteOpenHelper(appContext, "singfree_room.db", null, 1) {
+    SQLiteOpenHelper(appContext, "singfree_room.db", null, 2) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -42,10 +42,8 @@ class LocalDatabaseManager(private val appContext: Context) :
         )
         db.execSQL(
             """
-            CREATE TABLE IF NOT EXISTS member_favorites (
-                member_code TEXT NOT NULL,
-                song_id TEXT NOT NULL,
-                PRIMARY KEY (member_code, song_id)
+            CREATE TABLE IF NOT EXISTS saved_favorites (
+                song_id TEXT PRIMARY KEY
             )
             """.trimIndent()
         )
@@ -59,7 +57,16 @@ class LocalDatabaseManager(private val appContext: Context) :
         )
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS saved_favorites (song_id TEXT PRIMARY KEY)")
+            runCatching {
+                db.execSQL("INSERT OR IGNORE INTO saved_favorites (song_id) SELECT DISTINCT song_id FROM member_favorites")
+                db.execSQL("DROP TABLE IF EXISTS member_favorites")
+                db.execSQL("DELETE FROM room_prefs WHERE pref_key IN ('member_code', 'member_name')")
+            }
+        }
+    }
 
     fun recordSongPlay(song: Song) {
         runCatching {
@@ -107,18 +114,17 @@ class LocalDatabaseManager(private val appContext: Context) :
         list
     }.getOrDefault(emptyList())
 
-    fun saveFavorites(memberCode: String, songIds: Set<String>) {
+    fun saveFavorites(songIds: Set<String>) {
         runCatching {
             val db = writableDatabase
             db.beginTransaction()
             try {
-                db.delete("member_favorites", "member_code = ?", arrayOf(memberCode))
+                db.delete("saved_favorites", null, null)
                 songIds.forEach { songId ->
                     val cv = ContentValues().apply {
-                        put("member_code", memberCode)
                         put("song_id", songId)
                     }
-                    db.insert("member_favorites", null, cv)
+                    db.insert("saved_favorites", null, cv)
                 }
                 db.setTransactionSuccessful()
             } finally {
@@ -127,11 +133,11 @@ class LocalDatabaseManager(private val appContext: Context) :
         }
     }
 
-    fun loadFavorites(memberCode: String): Set<String>? = runCatching {
+    fun loadFavorites(): Set<String>? = runCatching {
         val set = mutableSetOf<String>()
         readableDatabase.rawQuery(
-            "SELECT song_id FROM member_favorites WHERE member_code = ?",
-            arrayOf(memberCode)
+            "SELECT song_id FROM saved_favorites",
+            null
         ).use { cursor ->
             while (cursor.moveToNext()) {
                 set.add(cursor.getString(0))
