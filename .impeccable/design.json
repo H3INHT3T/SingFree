@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T16:00:00Z",
+  "title": "Design System: SingFree",
+  "extensions": {
+    "colorMeta": {
+      "jade-signal": {
+        "role": "primary",
+        "displayName": "Jade Signal",
+        "canonical": "#2DD4BF",
+        "tonalRamp": ["#062823", "#0C423B", "#115E54", "#158072", "#1AA694", "#2DD4BF", "#7CE8D8", "#D5FAF3"]
+      },
+      "jade-ink-deep": {
+        "role": "primary",
+        "displayName": "Jade Ink Deep",
+        "canonical": "#05201D",
+        "tonalRamp": ["#05201D", "#0B3732", "#125049", "#1B6B62", "#2B8A7F", "#53ADA2", "#8FD1C9", "#D7F3EF"]
+      },
+      "jade-chamber": {
+        "role": "primary",
+        "displayName": "Jade Chamber",
+        "canonical": "#123934",
+        "tonalRamp": ["#08211E", "#123934", "#1B524B", "#266D64", "#368B80", "#59ABA0", "#8ECBC3", "#D8F1EE"]
+      },
+      "jade-mist": {
+        "role": "primary",
+        "displayName": "Jade Mist",
+        "canonical": "#A7F3D0",
+        "tonalRamp": ["#0A291C", "#134731", "#1D6848", "#2B8B62", "#43B082", "#72D4AA", "#A7F3D0", "#E3FBEF"]
+      },
+      "deep-teal-signal": {
+        "role": "primary",
+        "displayName": "Deep Teal Signal",
+        "canonical": "#0F766E",
+        "tonalRamp": ["#062623", "#0A413C", "#0D5B55", "#0F766E", "#18968C", "#38B8AE", "#7AD8D0", "#D6F6F3"]
+      },
+      "mint-chamber": {
+        "role": "primary",
+        "displayName": "Mint Chamber",
+        "canonical": "#CCFBF1",
+        "tonalRamp": ["#072823", "#0E463E", "#16685C", "#218C7D", "#39B2A1", "#68D4C5", "#9EEBE0", "#CCFBF1"]
+      },
+      "steel-secondary": {
+        "role": "secondary",
+        "displayName": "Steel Secondary",
+        "canonical": "#94A3B8",
+        "tonalRamp": ["#161D26", "#25303F", "#384659", "#4D5F77", "#6E8098", "#94A3B8", "#BDC7D6", "#E7ECF2"]
+      },
+      "steel-chamber": {
+        "role": "secondary",
+        "displayName": "Steel Chamber",
+        "canonical": "#232B36",
+        "tonalRamp": ["#141920", "#232B36", "#34404F", "#49586B", "#647489", "#8796A9", "#B3BDCB", "#E4E8EE"]
+      },
+      "steel-mist": {
+        "role": "secondary",
+        "displayName": "Steel Mist",
+        "canonical": "#DCE3EC",
+        "tonalRamp": ["#181E26", "#2A3340", "#3E4B5C", "#57667A", "#76869B", "#9AA7B8", "#BDC7D4", "#DCE3EC"]
+      },
+      "slate-secondary-light": {
+        "role": "secondary",
+        "displayName": "Slate Secondary Light",
+        "canonical": "#475569",
+        "tonalRamp": ["#151B23", "#26303D", "#364354", "#475569", "#647387", "#8896A8", "#B4BECB", "#E5E9EF"]
+      },
+      "amber-priority": {
+        "role": "tertiary",
+        "displayName": "Amber Priority",
+        "canonical": "#F59E0B",
+        "tonalRamp": ["#2B1902", "#4C2D04", "#734406", "#9E5E08", "#CA7B0A", "#F59E0B", "#F9C15B", "#FDECC8"]
+      },
+      "amber-ink-deep": {
+        "role": "tertiary",
+        "displayName": "Amber Ink Deep",
+        "canonical": "#241500",
+        "tonalRamp": ["#241500", "#402704", "#613C09", "#855412", "#AC7122", "#CF964B", "#E6BE8A", "#F7E8D4"]
+      },
+      "amber-chamber": {
+        "role": "tertiary",
+        "displayName": "Amber Chamber",
+        "canonical": "#3B2607",
+        "tonalRamp": ["#211504", "#3B2607", "#593A0C", "#7B5114", "#A16D22", "#C69249", "#E1BC87", "#F6E7D1"]
+      },
+      "amber-glow": {
+        "role": "tertiary",
+        "displayName": "Amber Glow",
+        "canonical": "#FDE68A",
+        "tonalRamp": ["#291D04", "#4A3508", "#70510E", "#997017", "#C4932B", "#E6B954", "#FDE68A", "#FEF6D4"]
+      },
+      "burnt-amber-priority": {
+        "role": "tertiary",
+        "displayName": "Burnt Amber Priority",
+        "canonical": "#92400E",
+        "tonalRamp": ["#281104", "#4A2007", "#6E300B", "#92400E", "#B8591E", "#D97F46", "#ECAFA8", "#F9E5D8"]
+      },
+      "obsidian-well": {
+        "role": "neutral",
+        "displayName": "Obsidian Well",
+        "canonical": "#0D0F11",
+        "tonalRamp": ["#0D0F11", "#1B1F24", "#2E343C", "#454D58", "#626B78", "#87909D", "#B5BCC5", "#E6E9ED"]
+      },
+      "charcoal-canvas": {
+        "role": "neutral",
+        "displayName": "Charcoal Canvas",
+        "canonical": "#111315",
+        "tonalRamp": ["#111315", "#1E2226", "#31373E", "#48505A", "#666F7B", "#8B939F", "#B7BDC6", "#E7EAEE"]
+      },
+      "studio-surface": {
+        "role": "neutral",
+        "displayName": "Studio Surface",
+        "canonical": "#14171B",
+        "tonalRamp": ["#14171B", "#22272E", "#353C46", "#4C5563", "#6A7483", "#8E97A5", "#B9C0CA", "#E8EBEF"]
+      },
+      "rail-slate": {
+        "role": "neutral",
+        "displayName": "Rail Slate",
+        "canonical": "#161A1E",
+        "tonalRamp": ["#161A1E", "#242A31", "#37404A", "#4F5A67", "#6D7887", "#919BA8", "#BBC2CC", "#E9ECEF"]
+      },
+      "cue-slate": {
+        "role": "neutral",
+        "displayName": "Cue Slate",
+        "canonical": "#1A1E24",
+        "tonalRamp": ["#13161B", "#1A1E24", "#2E353F", "#464F5D", "#646F7F", "#8993A2", "#B5BCC7", "#E6E9EE"]
+      },
+      "variant-slate": {
+        "role": "neutral",
+        "displayName": "Variant Slate",
+        "canonical": "#222830",
+        "tonalRamp": ["#14181D", "#222830", "#353E4A", "#4D5969", "#6B788A", "#8F9AA9", "#BAC1CC", "#E8EBEF"]
+      },
+      "control-slate": {
+        "role": "neutral",
+        "displayName": "Control Slate",
+        "canonical": "#21262E",
+        "tonalRamp": ["#14171C", "#21262E", "#343C48", "#4C5767", "#6A7688", "#8E99A8", "#B9C0CB", "#E8EBEF"]
+      },
+      "peak-slate": {
+        "role": "neutral",
+        "displayName": "Peak Slate",
+        "canonical": "#29303A",
+        "tonalRamp": ["#15191E", "#29303A", "#3C4654", "#546173", "#728093", "#95A1B1", "#BFC6D1", "#EAEDF1"]
+      },
+      "slate-hairline": {
+        "role": "neutral",
+        "displayName": "Slate Hairline",
+        "canonical": "#252B34",
+        "tonalRamp": ["#15181E", "#252B34", "#38414E", "#505C6D", "#6E7B8D", "#929DAB", "#BCC3CE", "#E9ECEF"]
+      },
+      "slate-border": {
+        "role": "neutral",
+        "displayName": "Slate Border",
+        "canonical": "#3A4350",
+        "tonalRamp": ["#161A20", "#272D36", "#3A4350", "#535F70", "#717E90", "#95A0AF", "#BFC6D0", "#EAEDF1"]
+      },
+      "muted-pewter": {
+        "role": "neutral",
+        "displayName": "Muted Pewter",
+        "canonical": "#A5B0BE",
+        "tonalRamp": ["#171B20", "#293039", "#3E4754", "#586474", "#7A8798", "#A5B0BE", "#C9D0D9", "#ECEFF3"]
+      },
+      "chalk-ink": {
+        "role": "neutral",
+        "displayName": "Chalk Ink",
+        "canonical": "#F3F4F6",
+        "tonalRamp": ["#181A1D", "#2C2F35", "#434850", "#5F6570", "#828893", "#A9AEB7", "#CFD3D9", "#F3F4F6"]
+      },
+      "coral-fault": {
+        "role": "error",
+        "displayName": "Coral Fault",
+        "canonical": "#F87171",
+        "tonalRamp": ["#2D0D0D", "#521616", "#7A2020", "#A62C2C", "#D24747", "#F87171", "#FBA6A6", "#FEE2E2"]
+      },
+      "coral-chamber": {
+        "role": "error",
+        "displayName": "Coral Chamber",
+        "canonical": "#451217",
+        "tonalRamp": ["#280A0D", "#451217", "#691C23", "#912832", "#BA414C", "#DC6E78", "#EFA6AD", "#FAE1E4"]
+      },
+      "alabaster-sheet": {
+        "role": "neutral",
+        "displayName": "Alabaster Sheet",
+        "canonical": "#F5F7F8",
+        "tonalRamp": ["#171A1C", "#2A2F33", "#41484E", "#5C656D", "#7E8890", "#A5ADB4", "#CDD3D7", "#F5F7F8"]
+      },
+      "paper-surface": {
+        "role": "neutral",
+        "displayName": "Paper Surface",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#1A1A1A", "#303030", "#4A4A4A", "#686868", "#8A8A8A", "#B0B0B0", "#D8D8D8", "#FFFFFF"]
+      },
+      "mist-rail": {
+        "role": "neutral",
+        "displayName": "Mist Rail",
+        "canonical": "#EFF2F5",
+        "tonalRamp": ["#171A1E", "#2A3036", "#414952", "#5C6672", "#7E8995", "#A4AEB8", "#CBD1D8", "#EFF2F5"]
+      },
+      "ash-card": {
+        "role": "neutral",
+        "displayName": "Ash Card",
+        "canonical": "#E8ECEF",
+        "tonalRamp": ["#171A1D", "#2A3035", "#404950", "#5B666F", "#7D8891", "#A3ACB4", "#C8CFD5", "#E8ECEF"]
+      },
+      "ash-control": {
+        "role": "neutral",
+        "displayName": "Ash Control",
+        "canonical": "#DFE4E9",
+        "tonalRamp": ["#171A1E", "#292F36", "#3F4852", "#5A6571", "#7B8794", "#A0AAB5", "#C2CAD2", "#DFE4E9"]
+      },
+      "ash-hairline": {
+        "role": "neutral",
+        "displayName": "Ash Hairline",
+        "canonical": "#CFD6DF",
+        "tonalRamp": ["#161A1F", "#282F38", "#3E4855", "#586575", "#788697", "#9BA7B6", "#B7C0CC", "#CFD6DF"]
+      },
+      "graphite-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Muted",
+        "canonical": "#46505D",
+        "tonalRamp": ["#161A1F", "#2E353E", "#46505D", "#5E6A7A", "#7C8898", "#9EA8B5", "#C4CBD3", "#EAECEF"]
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#11151A",
+        "tonalRamp": ["#11151A", "#222933", "#36404E", "#4E5B6D", "#6C7A8D", "#919CAD", "#BCC3CE", "#EAECF0"]
+      },
+      "crimson-fault": {
+        "role": "error",
+        "displayName": "Crimson Fault",
+        "canonical": "#B91C1C",
+        "tonalRamp": ["#2B0707", "#520D0D", "#821414", "#B91C1C", "#DC3838", "#EE6B6B", "#F6A4A4", "#FDE2E2"]
+      }
+    },
+    "typographyMeta": {
+      "headlineMedium": {
+        "displayName": "Headline Medium",
+        "purpose": "Top-level workspace titles on expanded tablets and live song-code keypad display."
+      },
+      "headlineSmall": {
+        "displayName": "Headline Small",
+        "purpose": "Compact secondary display step below 26sp headings."
+      },
+      "titleLarge": {
+        "displayName": "Title Large",
+        "purpose": "Persistent 348dp side-pane headers and modal bottom sheet titles."
+      },
+      "titleMedium": {
+        "displayName": "Title Medium",
+        "purpose": "Primary song titles, artist names, menu items, lighting zones, and open room bill totals."
+      },
+      "titleSmall": {
+        "displayName": "Title Small",
+        "purpose": "Queue row titles, order tray line items, compact cue bar track title, and mixer subgroup headings."
+      },
+      "bodyLarge": {
+        "displayName": "Body Large",
+        "purpose": "Primary text-field input copy and comfortable reading prose."
+      },
+      "bodyMedium": {
+        "displayName": "Body Medium",
+        "purpose": "Tablet artist column credits, search placeholders, and empty-state instructions."
+      },
+      "bodySmall": {
+        "displayName": "Body Small",
+        "purpose": "Compact metadata subtitles for album, abbreviation, duration, menu descriptions, and connection notes."
+      },
+      "labelLarge": {
+        "displayName": "Label Large",
+        "purpose": "Action buttons, filter chips, menu price-tier pills, room header badges, and RGB swatch labels."
+      },
+      "labelMedium": {
+        "displayName": "Label Medium",
+        "purpose": "Tabular Songbook column headers, queue connection counters, special tags, and navigation captions."
+      },
+      "labelSmall": {
+        "displayName": "Label Small",
+        "purpose": "Compact top-bar room code pill and submitted order receipt status labels."
+      },
+      "codeMono": {
+        "displayName": "Code / Meter Mono",
+        "purpose": "Monospace 5-digit song codes, zero-padded queue numbers, pitch key shifts, and EQ band readouts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "Zero drop shadows across workspace cards, navigation rails, side panes, and cue bars; elevation relies strictly on stepped slate surface containers and 1dp hairlines."
+      },
+      {
+        "name": "modal-scrim",
+        "value": "0 0 0 100vmax rgba(0, 0, 0, 0.52)",
+        "purpose": "Material 3 modal bottom sheet dim backdrop isolating audio mixer, keypad, handwriting, MV preview, and mobile queue drawers."
+      }
+    ],
+    "motion": [
+      {
+        "name": "destination-crossfade",
+        "value": "180ms linear",
+        "purpose": "Crossfade transition between top-level room destinations (Songs, Artists, Service, Lights, Room)."
+      },
+      {
+        "name": "reduced-motion-instant",
+        "value": "0ms step-end",
+        "purpose": "Instant state switch when Android system ANIMATOR_DURATION_SCALE equals 0f."
+      },
+      {
+        "name": "sheet-emphasized",
+        "value": "250ms cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Material 3 modal bottom sheet entrance and chip selection container transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "0dp"
+      },
+      {
+        "name": "medium",
+        "value": "600dp"
+      },
+      {
+        "name": "expanded",
+        "value": "840dp"
+      },
+      {
+        "name": "artist-grid-cell",
+        "value": "240dp"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Commit Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast Jade Signal capsule button for single primary commits such as Skip, Send Order, and Connect Server.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><svg class=\"ds-btn-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z\" fill=\"currentColor\"/></svg><span>Skip</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 24px; border: none; border-radius: 9999px; background: #2DD4BF; color: #05201D; font-family: Roboto, sans-serif; font-size: 13px; font-weight: 600; line-height: 18px; letter-spacing: 0.1px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 150ms ease, box-shadow 150ms ease; } .ds-btn-icon { width: 18px; height: 18px; flex-shrink: 0; } .ds-btn-primary:hover { background: #47DCC9; } .ds-btn-primary:focus-visible { outline: 2px solid #A7F3D0; outline-offset: 2px; } .ds-btn-primary:active { background: #1FB9A5; }"
+    },
+    {
+      "name": "Tonal Queue Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Low-glare Control Slate pill trigger for inline catalog actions like + Queue, EQ mixer, and menu size tiers.",
+      "html": "<button class=\"ds-btn-tonal\" type=\"button\">+ Queue</button>",
+      "css": ".ds-btn-tonal { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 16px; border: none; border-radius: 9999px; background: #21262E; color: #F3F4F6; font-family: Roboto, sans-serif; font-size: 13px; font-weight: 600; line-height: 18px; letter-spacing: 0.1px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-btn-tonal:hover { background: #29303A; } .ds-btn-tonal:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; } .ds-btn-tonal:active { background: #123934; color: #A7F3D0; }"
+    },
+    {
+      "name": "Priority Top Cue Button",
+      "kind": "button",
+      "refersTo": "button-priority-top",
+      "description": "Amber Chamber capsule button with 38% Amber Priority border exclusively for pinning tracks to queue position 01.",
+      "html": "<button class=\"ds-btn-priority\" type=\"button\">Top</button>",
+      "css": ".ds-btn-priority { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 14px; border: 1px solid rgba(245, 158, 11, 0.38); border-radius: 9999px; background: #3B2607; color: #FDE68A; font-family: Roboto, sans-serif; font-size: 13px; font-weight: 600; line-height: 18px; letter-spacing: 0.1px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-priority:hover { background: #4C3109; border-color: rgba(245, 158, 11, 0.62); } .ds-btn-priority:focus-visible { outline: 2px solid #F59E0B; outline-offset: 2px; } .ds-btn-priority:active { background: #5C3B0B; }"
+    },
+    {
+      "name": "Script & Category Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip-filter-selected",
+      "description": "8dp-rounded 48dp-tall filter chips pairing a Jade Signal active script pill with resting Cue Slate pills.",
+      "html": "<div class=\"ds-chip-row\"><button class=\"ds-chip ds-chip-active\" type=\"button\">All Scripts</button><button class=\"ds-chip\" type=\"button\">မြန်မာ</button><button class=\"ds-chip\" type=\"button\">English</button><button class=\"ds-chip\" type=\"button\">中文</button></div>",
+      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-chip { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 8px; border: 1px solid #252B34; background: #1A1E24; color: #F3F4F6; font-family: Roboto, 'Noto Sans Myanmar', 'Noto Sans SC', sans-serif; font-size: 13px; font-weight: 600; line-height: 18px; letter-spacing: 0.1px; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; } .ds-chip:hover { background: #21262E; border-color: #3A4350; } .ds-chip:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; } .ds-chip:active { background: #29303A; } .ds-chip-active { background: #2DD4BF; border-color: #2DD4BF; color: #05201D; } .ds-chip-active:hover { background: #47DCC9; border-color: #47DCC9; } .ds-chip-active:active { background: #1FB9A5; }"
+    },
+    {
+      "name": "Pill Catalog Search Input",
+      "kind": "input",
+      "refersTo": "input-search-pill",
+      "description": "52dp-tall Cue Slate search capsule for instant song title, artist, initial abbreviation, or 5-digit code lookup.",
+      "html": "<label class=\"ds-search-wrap\"><svg class=\"ds-search-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z\" fill=\"currentColor\"/></svg><input class=\"ds-search-input\" type=\"search\" placeholder=\"Title, artist, abbr (MRM), or 5-digit code...\" /></label>",
+      "css": ".ds-search-wrap { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 18px; border-radius: 9999px; border: 1px solid #252B34; background: #1A1E24; color: #A5B0BE; transition: border-color 150ms ease, background-color 150ms ease; } .ds-search-wrap:hover { border-color: #3A4350; } .ds-search-wrap:focus-within { border: 2px solid #2DD4BF; padding: 0 17px; } .ds-search-icon { width: 20px; height: 20px; flex-shrink: 0; color: #A5B0BE; } .ds-search-input { width: 100%; border: none; outline: none; background: transparent; color: #F3F4F6; font-family: Roboto, sans-serif; font-size: 13px; line-height: 19px; font-variant-numeric: tabular-nums; } .ds-search-input::placeholder { color: #A5B0BE; } .ds-search-input:focus-visible { outline: none; } .ds-search-wrap:active { background: #21262E; }"
+    },
+    {
+      "name": "Studio Navigation Rail",
+      "kind": "nav",
+      "refersTo": "nav-rail",
+      "description": "Left tablet NavigationRail on Rail Slate with 10dp Jade Chamber room badge header and live queue counter.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Room destinations\"><div class=\"ds-rail-room\">R-07</div><button class=\"ds-rail-item ds-rail-item-active\" type=\"button\"><span class=\"ds-rail-pill\"><svg class=\"ds-rail-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z\" fill=\"currentColor\"/></svg><span class=\"ds-rail-badge\">3</span></span><span class=\"ds-rail-label\">Songs</span></button><button class=\"ds-rail-item\" type=\"button\"><span class=\"ds-rail-pill\"><svg class=\"ds-rail-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z\" fill=\"currentColor\"/></svg></span><span class=\"ds-rail-label\">Service</span></button></nav>",
+      "css": ".ds-rail { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; width: 80px; padding: 12px 8px; background: #161A1E; border-right: 1px solid #252B34; } .ds-rail-room { padding: 6px 12px; border-radius: 10px; background: #123934; color: #A7F3D0; font-family: Roboto, sans-serif; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-rail-item { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; min-height: 56px; padding: 4px 0; border: none; background: transparent; color: #A5B0BE; cursor: pointer; } .ds-rail-pill { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 32px; border-radius: 9999px; transition: background-color 150ms ease; } .ds-rail-item:hover .ds-rail-pill { background: #21262E; } .ds-rail-item:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; border-radius: 10px; } .ds-rail-item:active .ds-rail-pill { background: #29303A; } .ds-rail-item-active { color: #F3F4F6; } .ds-rail-item-active .ds-rail-pill { background: #232B36; color: #DCE3EC; } .ds-rail-icon { width: 22px; height: 22px; } .ds-rail-badge { position: absolute; top: -3px; right: 8px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 9999px; background: #F87171; color: #2C0B0E; font-family: Roboto, sans-serif; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; } .ds-rail-label { font-family: Roboto, sans-serif; font-size: 12px; font-weight: 500; line-height: 16px; }"
+    },
+    {
+      "name": "Song Cue Row",
+      "kind": "card",
+      "refersTo": "song-cue-row",
+      "description": "14dp-rounded tabular songbook card aligning monospace 5-digit song code, multi-script title, artist, and inline Queue/Top pills.",
+      "html": "<div class=\"ds-song-row\"><span class=\"ds-song-code\">20914</span><div class=\"ds-song-meta\"><div class=\"ds-song-title\">City Lights After Hours</div><div class=\"ds-song-sub\">Velvet Lounge Sessions · CLAH · 03:54</div></div><span class=\"ds-song-artist\">Nora Lin</span><div class=\"ds-song-actions\"><button class=\"ds-icon-btn\" type=\"button\" aria-label=\"Preview MV\"><svg class=\"ds-row-svg\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z\" fill=\"currentColor\"/></svg></button><button class=\"ds-row-queue\" type=\"button\">+ Queue</button><button class=\"ds-row-top\" type=\"button\">Top</button></div></div>",
+      "css": ".ds-song-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: #1A1E24; color: #F3F4F6; } .ds-song-code { width: 68px; flex-shrink: 0; color: #A5B0BE; font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-song-meta { flex: 1; min-width: 0; } .ds-song-title { color: #F3F4F6; font-family: Roboto, sans-serif; font-size: 16px; font-weight: 600; line-height: 23px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-song-sub { color: #A5B0BE; font-family: Roboto, sans-serif; font-size: 12px; line-height: 17px; font-variant-numeric: tabular-nums; } .ds-song-artist { width: 120px; color: #A5B0BE; font-family: Roboto, sans-serif; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-song-actions { display: flex; align-items: center; gap: 8px; } .ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: none; border-radius: 9999px; background: transparent; color: #A5B0BE; cursor: pointer; } .ds-icon-btn:hover { background: #21262E; color: #F3F4F6; } .ds-icon-btn:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; } .ds-icon-btn:active { background: #29303A; } .ds-row-svg { width: 20px; height: 20px; } .ds-row-queue { min-height: 48px; padding: 0 14px; border: none; border-radius: 9999px; background: #21262E; color: #F3F4F6; font-family: Roboto, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; } .ds-row-queue:hover { background: #29303A; } .ds-row-queue:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; } .ds-row-queue:active { background: #123934; color: #A7F3D0; } .ds-row-top { min-height: 48px; padding: 0 12px; border: 1px solid rgba(245, 158, 11, 0.38); border-radius: 9999px; background: #3B2607; color: #FDE68A; font-family: Roboto, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; } .ds-row-top:hover { background: #4C3109; } .ds-row-top:focus-visible { outline: 2px solid #F59E0B; outline-offset: 2px; } .ds-row-top:active { background: #5C3B0B; }"
+    },
+    {
+      "name": "Expanded Room Cue Bar",
+      "kind": "custom",
+      "refersTo": "room-cue-bar",
+      "description": "Docked bottom room transport console with 3dp Jade progress bar, live status dot, Vocal INST toggle, monospace Key stepper, and Skip commit.",
+      "html": "<div class=\"ds-cuebar\"><div class=\"ds-cuebar-track\"><div class=\"ds-cuebar-fill\"></div></div><div class=\"ds-cuebar-body\"><div class=\"ds-cuebar-now\"><span class=\"ds-cuebar-dot\"></span><div class=\"ds-cuebar-text\"><div class=\"ds-cuebar-title\">Midnight Rain in Mandalay</div><div class=\"ds-cuebar-sub\">#10482 · Ko Thura · 01:38 / 04:18</div></div></div><div class=\"ds-cuebar-controls\"><button class=\"ds-cue-vocal\" type=\"button\">Vocal: INST</button><div class=\"ds-cue-pitch\"><button class=\"ds-pitch-step\" type=\"button\" aria-label=\"Pitch down\">−</button><button class=\"ds-pitch-val\" type=\"button\">Key 0</button><button class=\"ds-pitch-step\" type=\"button\" aria-label=\"Pitch up\">+</button></div><button class=\"ds-cue-skip\" type=\"button\">Skip</button></div></div></div>",
+      "css": ".ds-cuebar { width: 100%; background: #1A1E24; color: #F3F4F6; border-radius: 14px; overflow: hidden; } .ds-cuebar-track { width: 100%; height: 3px; background: #21262E; } .ds-cuebar-fill { width: 38%; height: 100%; background: #2DD4BF; } .ds-cuebar-body { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; flex-wrap: wrap; } .ds-cuebar-now { display: flex; align-items: center; gap: 12px; min-width: 0; } .ds-cuebar-dot { width: 10px; height: 10px; border-radius: 9999px; background: #2DD4BF; flex-shrink: 0; } .ds-cuebar-title { font-family: Roboto, sans-serif; font-size: 16px; font-weight: 600; line-height: 23px; color: #F3F4F6; } .ds-cuebar-sub { font-family: Roboto, sans-serif; font-size: 12px; line-height: 17px; color: #A5B0BE; font-variant-numeric: tabular-nums; } .ds-cuebar-controls { display: flex; align-items: center; gap: 8px; } .ds-cue-vocal { min-height: 48px; padding: 0 16px; border: none; border-radius: 9999px; background: #123934; color: #A7F3D0; font-family: Roboto, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; } .ds-cue-vocal:hover { background: #184B44; } .ds-cue-vocal:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 2px; } .ds-cue-vocal:active { background: #1F5C54; } .ds-cue-pitch { display: inline-flex; align-items: center; gap: 4px; padding: 0 2px; border-radius: 9999px; background: #21262E; border: 1px solid #252B34; } .ds-pitch-step { width: 48px; height: 48px; border: none; border-radius: 9999px; background: transparent; color: #F3F4F6; font-size: 18px; cursor: pointer; } .ds-pitch-step:hover { background: #29303A; } .ds-pitch-step:focus-visible { outline: 2px solid #2DD4BF; outline-offset: -2px; } .ds-pitch-step:active { background: #343D4A; } .ds-pitch-val { min-width: 56px; min-height: 48px; padding: 0 6px; border: none; border-radius: 8px; background: transparent; color: #F3F4F6; font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; } .ds-pitch-val:hover { color: #2DD4BF; } .ds-pitch-val:focus-visible { outline: 2px solid #2DD4BF; outline-offset: -2px; } .ds-pitch-val:active { background: #29303A; } .ds-cue-skip { min-height: 48px; padding: 0 20px; border: none; border-radius: 9999px; background: #2DD4BF; color: #05201D; font-family: Roboto, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; } .ds-cue-skip:hover { background: #47DCC9; } .ds-cue-skip:focus-visible { outline: 2px solid #A7F3D0; outline-offset: 2px; } .ds-cue-skip:active { background: #1FB9A5; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Mastering-Studio Cue Sheet",
+    "overview": "SingFree treats a shared karaoke-room Android tablet as a calm mastering-studio cue sheet and dim-room monitor controller rather than a neon arcade kiosk. Built dark-first on matte acoustic charcoal and stepped slate surfaces, the interface keeps ambient luminance low so a tabletop terminal never glares across a darkened lounge while remaining legible at arm's length when passed mid-conversation.\n\nVisual discipline rests on a 95% neutral surface budget paired with strict modular alignment across 5-digit song codes, multi-script titles (Myanmar Unicode, English, Chinese, and regional scripts), queue order indices, and multi-tier food and drink prices. Color acts strictly as an operational signal: a single crisp jade-teal marks active playback, vocal accompaniment state, and primary commit actions, while warm amber marks priority top-of-queue pins and chef specials. The system explicitly refuses glossy purple or magenta gradients, backlit neon blooms, dense poster tile grids, decorative kickers, and modal confirmation traps.",
+    "keyCharacteristics": [
+      "Low-glare dark-first acoustic charcoal and stepped slate surfaces (`95%` neutral viewport budget) with a complete daylight alabaster counterpart.",
+      "Dual-signal semantic accents: Jade Signal for active playback, vocal channel state, and primary commits; Amber Priority for top-of-queue pins and promotional tiers.",
+      "Tabular numeric discipline (`tnum` OpenType feature + monospace code columns) aligning 5-digit song codes, `MM:SS` durations, semitone key shifts, and MMK prices.",
+      "Zero-shadow tonal elevation articulated through Material 3 surface containers and `1dp` hairline dividers.",
+      "Adaptive Material 3 console topology scaling from a three-zone landscape tablet desk (`NavigationRail` + primary workspace + `348dp` contextual queue/bill pane + bottom `RoomCueBar`) to a single-pane phone layout (`NavigationBar` + compact cue dock + bottom sheets).",
+      "Forgiving tabletop touch ergonomics enforcing `48×48dp` minimum targets with `8dp` minimum separation across every control."
+    ],
+    "rules": [
+      {
+        "name": "The 95% Acoustic Slate Rule",
+        "body": "Neutral charcoal and slate surfaces must occupy at least 95% of every screen so the tablet stays restful in a dark room; chromatic fills are restricted to active playback, selected filter chips, priority `Top` triggers, and single primary commit buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dual-Signal Cue Rule",
+        "body": "Jade (`#2DD4BF` dark / `#0F766E` light) exclusively communicates active playback, active filter selection, and primary forward actions, whereas Amber (`#F59E0B` dark / `#92400E` light) exclusively communicates queue priority (`Top`, priority `01`), paused standby, and Today's Specials—never swap or blend the two roles.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-Neon Rule",
+        "body": "Decorative gradients, glowing drop shadows, and saturated purple or magenta backgrounds are banned across all chrome; in the Room Lighting surface, ambient RGB wash colors remain strictly confined inside `18dp` circular swatch dots.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Cue Alignment Rule",
+        "body": "Every typography role carries `fontFeatureSettings = \"tnum\"` and fixed-width numeric columns (`68dp` song code, `32dp` queue index, `60dp` EQ frequency, `52dp` dB gain) pair `tnum` with monospace glyphs so numbers never jitter as timers tick or prices stack.",
+        "section": "typography"
+      },
+      {
+        "name": "The Multi-Script Headroom Rule",
+        "body": "Line heights maintain at least `1.30×` to `1.44×` vertical clearance (`23sp` on `16sp` titles, `17sp` on `12sp` metadata) with explicit `maxLines` ellipsis overflow guards so tall Myanmar Unicode vowel diacritics and stacked consonants never clip.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Boundary Rule",
+        "body": "Adjacent structural panes (`NavigationRail`, primary canvas, `348dp` side pane) and framed summary containers (open room bill footer, pitch stepper capsule, keypad code display, MV preview stage) separate via `1dp` `Slate Hairline` (`#252B34` dark / `#CFD6DF` light) strokes rather than drop shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep neutral charcoal and slate surfaces (`#111315`, `#161A1E`, `#1A1E24`, `#21262E`) across at least 95% of every screen so the tablet never glares in a darkened KTV room.",
+      "Do reserve `Jade Signal` (`#2DD4BF` dark / `#0F766E` light) strictly for active playback, active primary filter selection, and primary forward commit actions, and reserve `Amber Priority` (`#F59E0B` dark / `#92400E` light) strictly for priority top-of-queue cues, paused lamps, and Today's Specials.",
+      "Do enforce `fontFeatureSettings = \"tnum\"` on every typography style and pair 5-digit song codes, two-digit queue indices, pitch shifts, and EQ band values with `FontFamily.Monospace` inside fixed-width columns.",
+      "Do size every interactive button, chip, icon trigger, and stepper to at least `48×48dp` with `>= 8dp` spacing between adjacent touch targets.",
+      "Do adapt navigation by window width: `NavigationBar` + modal queue/tray sheet below `600dp`, `NavigationRail` at `600dp+`, and the persistent `348dp` contextual side pane + `ExpandedRoomCueBar` at `840dp+`.",
+      "Do articulate depth exclusively with stepped Material 3 surface containers and `1dp` `Slate Hairline` (`#252B34` / `#CFD6DF`) borders and dividers, and honor system `ANIMATOR_DURATION_SCALE` (`0ms` cut when animations are disabled)."
+    ],
+    "donts": [
+      "Don't apply neon purple gradients, backlit color glows, or drop shadows to cards, navigation rails, or transport bars, or let ambient lighting RGB swatch colors bleed onto container backgrounds.",
+      "Don't insert uppercase eyebrow kickers above screen titles or modal headers; lead directly with the `Headline Medium` (`26sp`) or `Title Large` (`19sp`) heading.",
+      "Don't bury one-tap room actions (`+ Queue`, `Top`, `Vocal: ORIG/INST`, `Key -/+`, `Skip`, menu size-tier add) inside nested confirmation dialogs or full-screen modal players.",
+      "Don't hardcode fixed pixel (`px`) font sizes or tight single-line heights (`< 1.3×`) that clip Myanmar Unicode stacked diacritics or break at `1.3×` Android system font scale.",
+      "Don't introduce ad-hoc corner radii outside the `8dp / 10dp / 14dp / 16dp / 24dp / 9999dp` `OpenKtvShapes` and capsule vocabulary."
+    ]
+  }
+}
