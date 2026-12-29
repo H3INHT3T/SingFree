@@ -235,7 +235,7 @@ Visual discipline rests on a 95% neutral surface budget paired with strict modul
 A low-luminance acoustic charcoal and slate palette punctuated only by a crisp jade playback signal and a warm amber priority lamp, paired with a high-contrast alabaster light scheme for sunlit lounges and daytime staff checks.
 
 ### Primary
-- **Jade Signal** (`#2DD4BF`): Active playback progress bar, live status indicator dot, selected primary filter chips, favorite heart state, and primary commit buttons (`Skip`, `Send Order`, `Connect Server`, `Sign In Member`) in Dark mode.
+- **Jade Signal** (`#2DD4BF`): Active playback progress bar, live status indicator dot, selected primary filter chips, favorite heart state, and primary commit buttons (`Skip`, `Send Order`, `Connect Server`, `Queue All Saved`) in Dark mode.
 - **Jade Ink Deep** (`#05201D`): High-contrast dark label and icon ink over `Jade Signal` fills.
 - **Jade Chamber** (`#123934`): Deep teal tonal container for active `Vocal: INST` state, queued `+1` song pills, selected menu tier buttons, room badge (`R-07`), and the currently playing song row (`55%` alpha).
 - **Jade Mist** (`#A7F3D0`): Crisp mint foreground ink inside `Jade Chamber` containers.
@@ -265,7 +265,7 @@ A low-luminance acoustic charcoal and slate palette punctuated only by a crisp j
 - **Control Slate** (`#21262E`): Elevated interactive control surface (`surfaceContainerHigh`) for resting `+ Queue` tonal buttons, menu tier pills, pitch stepper capsules, numeric keypad buttons, artist avatar circles, and progress bar tracks.
 - **Peak Slate** (`#29303A`): Highest tonal container (`surfaceContainerHighest`) reserved for pressed/elevated Material 3 internal states.
 - **Slate Hairline** (`#252B34`): Subtle `1dp` structural divider (`outlineVariant`) separating the navigation rail, workspace, right queue pane, table header rule, and summary cards.
-- **Slate Border** (`#3A4350`): Stronger `outline` stroke for unfocused form text fields in Room & Member settings.
+- **Slate Border** (`#3A4350`): Stronger `outline` stroke for unfocused form text fields in Room Settings.
 - **Muted Pewter** (`#A5B0BE`): Secondary metadata text (`onSurfaceVariant`) for artist names, song durations, abbreviations, column headers, and resting icons.
 - **Chalk Ink** (`#F3F4F6`): Primary reading ink (`onSurface` / `onBackground`) calibrated just below pure white to eliminate halation in dark rooms.
 - **Coral Fault** (`#F87171`) & **Coral Chamber** (`#451217`): Semantic error and muted-audio alert tones in Dark mode (paired with **Crimson Fault** `#B91C1C` in Light mode).
@@ -282,7 +282,7 @@ A low-luminance acoustic charcoal and slate palette punctuated only by a crisp j
 **Display / Body / Label-Mono Fonts:** Android's native geometric-humanist system stack (`Roboto` with automatic `Noto Sans Myanmar` and `Noto Sans SC` script fallback via `FontFamily.SansSerif`) handles all headings, multi-script song titles, and controls, paired with `Roboto Mono` (`FontFamily.Monospace`) for 5-digit song codes, two-digit queue positions, pitch semitone readouts, keypad digits, and EQ frequencies. All sizes are declared in scalable `sp` units and enable OpenType tabular numerals (`tnum`).
 
 ### Hierarchy
-- **Headline Medium** (SemiBold 600, `26sp` size, `34sp` line-height, `-0.4sp` tracking, `tnum`): Top-level workspace titles on expanded tablets (`Songbook`, `Artists`, `Food & Drink`, `Room Lighting`, `Room & Member`) and the live `# 10482` readout in the numeric keypad sheet.
+- **Headline Medium** (SemiBold 600, `26sp` size, `34sp` line-height, `-0.4sp` tracking, `tnum`): Top-level workspace titles on expanded tablets (`Songbook`, `Artists`, `Food & Drink`, `Room Lighting`, `Room Settings`) and the live `# 10482` readout in the numeric keypad sheet.
 - **Headline Small** (SemiBold 600, `22sp` size, `28sp` line-height, `-0.2sp` tracking, `tnum`): Reserved secondary section headers when a compact display step is required below `26sp`.
 - **Title Large** (SemiBold 600, `19sp` size, `26sp` line-height, `-0.1sp` tracking, `tnum`): Persistent right side-pane headers (`Up Next`, `History`, `Order Tray & Bill`) and modal bottom sheet titles (`Room Audio & 5-Band EQ Mixer`, `Direct Song Number Keypad`, `Handwriting Pad`).
 - **Title Medium** (SemiBold 600, `16sp` size, `23sp` line-height, `0sp` tracking, `tnum`): Primary song titles in `SongCueRow`, artist names, menu item titles, lighting zone titles, compact top bar titles, open room bill totals (`27,500 MMK`), and keypad buttons.
@@ -308,7 +308,7 @@ SingFree uses an adaptive Material 3 console layout driven by Android window wid
 - **Compact Phone (`< 600dp`):** Single-pane workspace (`16dp` horizontal, `18dp` vertical padding) framed by `CompactRoomTopBar` above and a stacked `CompactPhoneCueBar` + 5-item `NavigationBar` below. Tapping the top-bar queue/receipt count button opens the queue or order tray inside a `520dp`-high `ModalBottomSheet`.
 - **Tabular Songbook Columns (Expanded):** Header and rows align on four fixed/fluid tracks: `68dp` (`Code`), `1f` (`Track & Album` with `12dp` trailing gutter), `148dp` (`Artist` with `8dp` trailing gutter), and `284dp` right-aligned action cluster (`8dp` inter-button spacing).
 - **Adaptive Artist Grid:** `LazyVerticalGrid` with `GridCells.Adaptive(minSize = 240.dp)`, `10dp` row and column spacing, and `76dp` minimum card height.
-- **Spacing Rhythm & Touch Floor:** Vertical list stacks use `8dp` (`Songbook`, `Up Next` queue, `Order Tray`), `10dp` (`Food & Drink` cards, `Artists` grid, numeric keypad), and `16dp` (`Room Lighting` and `Room & Member` sections). Every interactive control enforces at least `48×48dp` touch bounds with `>= 8dp` gap between neighbors.
+- **Spacing Rhythm & Touch Floor:** Vertical list stacks use `8dp` (`Songbook`, `Up Next` queue, `Order Tray`), `10dp` (`Food & Drink` cards, `Artists` grid, numeric keypad), and `16dp` (`Room Lighting` and `Room Settings` sections). Every interactive control enforces at least `48×48dp` touch bounds with `>= 8dp` gap between neighbors.
 
 ## Elevation & Depth
 SingFree uses a strictly flat, zero-shadow tonal elevation model (`0dp` shadow elevation across all workspace cards, navigation rails, side panes, and transport bars). In a dimly lit lounge, dark drop shadows muddy adjacent cards, while glowing shadows violate the mastering-studio aesthetic; depth comes exclusively from stepped Material 3 surface luminance and `1dp` hairline borders.
@@ -332,7 +332,7 @@ Corner geometry follows a crisp progressive Material 3 scale (`OpenKtvShapes`) t
 
 - **Filter & Tag Corners (`8dp` `extraSmall`):** Script filter chips, category filter chips, handwriting suggestion chips, and compact metadata tags.
 - **Badge & Receipt Corners (`10dp` `small`):** Room identifier badge (`R-07`) in the `NavigationRail` header and submitted room order receipt cards.
-- **Cue Card Corners (`14dp` `medium`):** Primary container shape across `SongCueRow`, artist directory cards, `Food & Drink` menu cards, lighting zone dimmer cards, `Up Next` queue cards, open room bill cards, and `Room & Member` configuration cards.
+- **Cue Card Corners (`14dp` `medium`):** Primary container shape across `SongCueRow`, artist directory cards, `Food & Drink` menu cards, lighting zone dimmer cards, `Up Next` queue cards, open room bill cards, and `Room Settings` configuration cards.
 - **Stage & Canvas Corners (`16dp` `large`):** `16:9` MV preview viewport and `220dp`-high handwriting stroke canvas.
 - **Bottom Sheet Corners (`24dp` `extraLarge`):** Top leading and trailing corners of all `ModalBottomSheet` drawers.
 - **Tactile Capsules (`9999dp` `CircleShape` pill):** Song and menu search bars (`52dp` min height), primary and tonal action buttons, `Key -/+` pitch stepper capsule, ambient RGB swatch pills, `44dp` artist icon discs, and `10dp` playback status dots.
@@ -342,7 +342,7 @@ Corner geometry follows a crisp progressive Material 3 scale (`OpenKtvShapes`) t
 ### Primary & Tonal Action Buttons
 Clean pill-shaped triggers sized for effortless arm's-length tabletop taps without visual bulk.
 - **Shape & Sizing:** Full capsule (`9999dp` pill), `48dp` minimum height (`50dp` on full-width `Send Order`, `54dp` on numeric keypad buttons), `14dp–24dp` horizontal padding (`48×48dp` square/circle for `IconButton` and `FilledTonalIconButton`).
-- **Color Roles:** Primary commit actions (`Skip`, `Send Order`, `Sign In Member`, `Import .db3`, `Connect Server`) use `Jade Signal` (`#2DD4BF`) fill with `Jade Ink Deep` (`#05201D`). Resting secondary actions (`+ Queue`, `EQ · 72%`, unselected menu price tiers, keypad keys) use `Control Slate` (`#21262E`) fill with `Chalk Ink` (`#F3F4F6`). Active/queued tonal states (`+1`, `Vocal: INST`, `Playing`, in-cart menu tiers) shift to `Jade Chamber` (`#123934`) fill with `Jade Mist` (`#A7F3D0`).
+- **Color Roles:** Primary commit actions (`Skip`, `Send Order`, `Queue All Saved`, `Import .db3`, `Connect Server`) use `Jade Signal` (`#2DD4BF`) fill with `Jade Ink Deep` (`#05201D`). Resting secondary actions (`+ Queue`, `EQ · 72%`, unselected menu price tiers, keypad keys) use `Control Slate` (`#21262E`) fill with `Chalk Ink` (`#F3F4F6`). Active/queued tonal states (`+1`, `Vocal: INST`, `Playing`, in-cart menu tiers) shift to `Jade Chamber` (`#123934`) fill with `Jade Mist` (`#A7F3D0`).
 - **States:** Hover/focus adds Material 3 state-layer overlay (`8%–12%` foreground tint) and visible focus ring; pressed (`active`) deepens state layer (`12%`) without shifting layout bounds; disabled (`Staff Notified` after bill request, `Undo` with zero strokes) lowers container and label opacity per Material 3 disabled tokens; muted audio icon shifts tint to `Coral Fault` (`#F87171`).
 
 ### Priority Top Cue Button
@@ -359,7 +359,7 @@ Two-row horizontal scrollable filter strips keeping multi-script catalog slicing
 
 ### Pill Search Inputs & Outlined Form Fields
 Low-glare recessed search capsules and structured room-configuration fields.
-- **Shape & Sizing:** Search bars (`SongSearchField` and menu search) use full `9999dp` pill shape at `52dp` minimum height with `18dp–24dp` leading search icon and `48×48dp` trailing clear `IconButton` when non-empty. Room & Member configuration fields (`Member ID`, `Display Name`, `PIN`, `Room Code`, `WebSocket Endpoint`) use standard Material 3 `OutlinedTextField` geometry in responsive multi-column rows.
+- **Shape & Sizing:** Search bars (`SongSearchField` and menu search) use full `9999dp` pill shape at `52dp` minimum height with `18dp–24dp` leading search icon and `48×48dp` trailing clear `IconButton` when non-empty. Room Settings server configuration fields (`Room Code`, `WebSocket Endpoint`, `Optional MV Preview Stream Base URL`) use standard Material 3 `OutlinedTextField` geometry in responsive multi-column rows.
 - **Color Roles:** Search pills fill both focused and unfocused states with `Cue Slate` (`#1A1E24`), transitioning border stroke from `1dp` `Slate Hairline` (`#252B34`) unfocused to `2dp` `Jade Signal` (`#2DD4BF`) focused, with `Muted Pewter` (`#A5B0BE`) placeholder copy.
 
 ### Song Cue Row (Signature Component)

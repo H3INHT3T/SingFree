@@ -38,11 +38,11 @@ A zero-bloat, clean-room open-source native Android room tablet app combining in
   2. **Now Playing, Queue & Room Audio Transport:** Persistent room transport bar & expandable control sheet/pane for Play/Pause, Next/Skip, Vocal Original/Instrumental toggle, Key/Pitch shift (`-6` to `+6` semitones), Master & Mic Volume, EQ presets, and active playlist reordering/removal.
   3. **Food & Drink Menu + Room Invoice:** Category/subcategory menu with Today's Specials, unit/size tier selection, cart quantity steppers, order submission, and live room bill/invoice summary with one-tap Bill Request.
   4. **Room Lighting Control:** Quick room scene presets, individual zone switches, and smooth RGB ambient accent selection.
-  5. **Member Favorites & Room Server Connection:** Member quick-login for saved favorite song lists, UI language switcher (English / Myanmar / Chinese), and WebSocket room-server connection configuration with live connection status and built-in offline demo mode.
+  5. **Free Saved Songs, `.db3` Catalog Import & Room Server Connection:** 100% free on-device saved song library (zero accounts, memberships, IDs, or PINs), external `.db3` / `.sqlite` catalog importer, UI language switcher (English / Myanmar / Chinese), and WebSocket room-server connection configuration with live connection status and built-in offline demo mode.
 
 ## Brand Commitments
 
-- **Free and open-source software** (`MIT` license).
+- **100% Free and open-source software** (`MIT` license — no memberships, no user accounts, no ads, no paywalls).
 - **User-pinned aesthetic constraint:** Modern, clean, minimalist UI/UX.
 
 ## Evidence on Hand
