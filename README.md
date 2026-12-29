@@ -1,6 +1,13 @@
 # SingFree — Open-Source Android KTV Room Controller
 
+[![Download Latest APK](https://img.shields.io/github/v/release/H3INHT3T/SingFree?label=Download%20APK&style=for-the-badge&color=2DD4BF)](https://github.com/H3INHT3T/SingFree/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge)](LICENSE)
+
 **SingFree** is a 100% clean-room, **completely free and open-source (MIT)** native Android KTV / Karaoke Room Tablet & Phone application built with **Kotlin**, **Jetpack Compose**, and **Material Design 3 Adaptive** — with **zero memberships, zero accounts, zero login walls, zero ads, and zero paywalls**.
+
+### Direct APK Download
+- **[Download `SingFree-v1.0.0.apk` (Release APK)](https://github.com/H3INHT3T/SingFree/releases/latest/download/SingFree-v1.0.0.apk)** — Universal Android 8.0–15+ (`API 26–35`, 64-bit & 32-bit)
+- **[View All Releases & Checksums](https://github.com/H3INHT3T/SingFree/releases)**
 
 Designed primarily for shared landscape tabletop tablets (`10"–13"`) and secondarily for personal portrait Android phones in dimly lit karaoke rooms, SingFree replaces dated 32-bit legacy touch kiosks with a modern, clean, minimalist **Studio Cue Sheet** interface compatible with all modern 64-bit (`arm64-v8a`, `x86_64`) and 32-bit (`armeabi-v7a`) Android devices (Android 8.0 / API 26 through Android 15 / API 35).
 
