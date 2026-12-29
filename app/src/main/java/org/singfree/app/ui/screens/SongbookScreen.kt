@@ -1,4 +1,4 @@
-package org.openktv.room.ui.screens
+package org.singfree.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -73,19 +73,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.openktv.room.model.AppStrings
-import org.openktv.room.model.ArtistCategory
-import org.openktv.room.model.ArtistSummary
-import org.openktv.room.model.PlayedHistoryEntry
-import org.openktv.room.model.QueuePaneTab
-import org.openktv.room.model.QueuedTrack
-import org.openktv.room.model.Song
-import org.openktv.room.model.SongCategory
-import org.openktv.room.model.SongLanguage
-import org.openktv.room.model.UiLanguage
-import org.openktv.room.ui.RoomUiState
-import org.openktv.room.ui.formatDuration
-import org.openktv.room.ui.formatMmk
+import org.singfree.app.model.AppStrings
+import org.singfree.app.model.ArtistCategory
+import org.singfree.app.model.ArtistSummary
+import org.singfree.app.model.PlayedHistoryEntry
+import org.singfree.app.model.QueuePaneTab
+import org.singfree.app.model.QueuedTrack
+import org.singfree.app.model.Song
+import org.singfree.app.model.SongCategory
+import org.singfree.app.model.SongLanguage
+import org.singfree.app.model.UiLanguage
+import org.singfree.app.ui.RoomUiState
+import org.singfree.app.ui.formatDuration
+import org.singfree.app.ui.formatMmk
 
 @Composable
 fun SongbookPane(

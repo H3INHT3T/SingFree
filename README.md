@@ -40,11 +40,11 @@ Designed primarily for shared landscape tabletop tablets (`10"–13"`) and secon
 
 ## Project Structure
 
-- `app/src/main/java/org/openktv/room/model` — Domain models, 13-language song enums, 5-band EQ & lighting schemas, and trilingual UI localization (`English`, `မြန်မာ`, `中文`).
-- `app/src/main/java/org/openktv/room/data` — `LocalDatabaseManager` (on-device SQLite history/favorites persistence & external `.db3` catalog importer), `RoomWebSocketClient` (JSON + `MI5/MI7` WebSocket protocol), and `DemoCatalog` (clean-room synthetic dataset).
-- `app/src/main/java/org/openktv/room/ui` — `RoomViewModel`, adaptive `OpenKtvApp` shell, screens (`SongbookScreen`, `FoodMenuScreen`, `LightingAndRoomScreens`), and components (`RoomCueBar`, `TouchInputModals`, `VideoPreviewSheet`).
-- `app/src/main/java/org/openktv/room/ui/theme` — Material 3 Studio Cue Sheet Dark & Light color tokens (`Color.kt`, `Theme.kt`) and `sp`-scaled tabular typography (`Type.kt`).
-- `app/src/test/java/org/openktv/room/OpenKtvScreenshotTest.kt` — Robolectric + Roborazzi multi-device visual verification captures and end-to-end functional parity unit tests.
+- `app/src/main/java/org/singfree/app/model` — Domain models, 13-language song enums, 5-band EQ & lighting schemas, and trilingual UI localization (`English`, `မြန်မာ`, `中文`).
+- `app/src/main/java/org/singfree/app/data` — `LocalDatabaseManager` (on-device SQLite history/favorites persistence & external `.db3` catalog importer), `RoomWebSocketClient` (JSON + `MI5/MI7` WebSocket protocol), and `DemoCatalog` (clean-room synthetic dataset).
+- `app/src/main/java/org/singfree/app/ui` — `RoomViewModel`, adaptive `SingFreeApp` shell, screens (`SongbookScreen`, `FoodMenuScreen`, `LightingAndRoomScreens`), and components (`RoomCueBar`, `TouchInputModals`, `VideoPreviewSheet`).
+- `app/src/main/java/org/singfree/app/ui/theme` — Material 3 Studio Cue Sheet Dark & Light color tokens (`Color.kt`, `Theme.kt`) and `sp`-scaled tabular typography (`Type.kt`).
+- `app/src/test/java/org/singfree/app/SingFreeVerificationTest.kt` — Robolectric + Roborazzi multi-device visual verification captures and end-to-end functional parity unit tests.
 
 ## Building from Source
 

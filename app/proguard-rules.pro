@@ -1,4 +1,4 @@
 -keepattributes *Annotation*
--keepclassmembers class org.openktv.room.model.** { *; }
+-keepclassmembers class org.singfree.app.model.** { *; }
 -dontwarn okhttp3.**
 -dontwarn okio.**

@@ -1,16 +1,16 @@
-package org.openktv.room.data
+package org.singfree.app.data
 
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.net.Uri
-import org.openktv.room.model.MenuCategory
-import org.openktv.room.model.MenuItem
-import org.openktv.room.model.Song
-import org.openktv.room.model.SongCategory
-import org.openktv.room.model.SongLanguage
-import org.openktv.room.model.UnitTier
+import org.singfree.app.model.MenuCategory
+import org.singfree.app.model.MenuItem
+import org.singfree.app.model.Song
+import org.singfree.app.model.SongCategory
+import org.singfree.app.model.SongLanguage
+import org.singfree.app.model.UnitTier
 import java.io.File
 import java.io.FileOutputStream
 
@@ -100,19 +100,6 @@ class LocalDatabaseManager(private val appContext: Context) :
         }
         result
     }.getOrDefault(emptyMap())
-
-    fun loadRecentHistoryIds(): List<String> = runCatching {
-        val list = mutableListOf<String>()
-        readableDatabase.rawQuery(
-            "SELECT song_id FROM history ORDER BY last_played_ms DESC LIMIT 50",
-            null
-        ).use { cursor ->
-            while (cursor.moveToNext()) {
-                list.add(cursor.getString(0))
-            }
-        }
-        list
-    }.getOrDefault(emptyList())
 
     fun saveFavorites(songIds: Set<String>) {
         runCatching {

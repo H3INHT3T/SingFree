@@ -1,4 +1,4 @@
-package org.openktv.room
+package org.singfree.app
 
 import android.database.sqlite.SQLiteDatabase
 import androidx.compose.runtime.CompositionLocalProvider
@@ -15,16 +15,16 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.openktv.room.data.LocalDatabaseManager
-import org.openktv.room.model.ArtistCategory
-import org.openktv.room.model.LightingPreset
-import org.openktv.room.model.QueuePaneTab
-import org.openktv.room.model.RoomDestination
-import org.openktv.room.model.SongCategory
-import org.openktv.room.model.SongLanguage
-import org.openktv.room.model.VocalChannelMode
-import org.openktv.room.ui.OpenKtvApp
-import org.openktv.room.ui.RoomViewModel
+import org.singfree.app.data.LocalDatabaseManager
+import org.singfree.app.model.ArtistCategory
+import org.singfree.app.model.LightingPreset
+import org.singfree.app.model.QueuePaneTab
+import org.singfree.app.model.RoomDestination
+import org.singfree.app.model.SongCategory
+import org.singfree.app.model.SongLanguage
+import org.singfree.app.model.VocalChannelMode
+import org.singfree.app.ui.SingFreeApp
+import org.singfree.app.ui.RoomViewModel
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -33,19 +33,19 @@ import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-class OpenKtvScreenshotTest {
+class SingFreeVerificationTest {
 
     @get:Rule
     val composeRule = createComposeRule()
 
-    private val reviewDir = File("../../.impeccable/review").apply { mkdirs() }
+    private val reviewDir = File("build/reports/roborazzi").apply { mkdirs() }
 
     @Test
     @Config(sdk = [34], qualifiers = "w1280dp-h800dp-land-mdpi")
     fun captureTabletDarkSongbook() {
         val vm = RoomViewModel(enableRealtimeTicker = false)
         composeRule.setContent {
-            OpenKtvApp(roomViewModel = vm, attachLocalSqlite = false)
+            SingFreeApp(roomViewModel = vm, attachLocalSqlite = false)
         }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage(File(reviewDir, "tablet.png").absolutePath)
@@ -58,7 +58,7 @@ class OpenKtvScreenshotTest {
             toggleDarkTheme()
         }
         composeRule.setContent {
-            OpenKtvApp(roomViewModel = vm, attachLocalSqlite = false)
+            SingFreeApp(roomViewModel = vm, attachLocalSqlite = false)
         }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage(File(reviewDir, "tablet-light.png").absolutePath)
@@ -72,7 +72,7 @@ class OpenKtvScreenshotTest {
             setQueuePaneTab(QueuePaneTab.HISTORY_POPULAR)
         }
         composeRule.setContent {
-            OpenKtvApp(roomViewModel = vm, attachLocalSqlite = false)
+            SingFreeApp(roomViewModel = vm, attachLocalSqlite = false)
         }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage(File(reviewDir, "tablet-artists.png").absolutePath)
@@ -87,7 +87,7 @@ class OpenKtvScreenshotTest {
             addToCart(uiState.value.menuItems[1], 1)
         }
         composeRule.setContent {
-            OpenKtvApp(roomViewModel = vm, attachLocalSqlite = false)
+            SingFreeApp(roomViewModel = vm, attachLocalSqlite = false)
         }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage(File(reviewDir, "tablet-menu.png").absolutePath)
@@ -100,7 +100,7 @@ class OpenKtvScreenshotTest {
             setDestination(RoomDestination.LIGHTING)
         }
         composeRule.setContent {
-            OpenKtvApp(roomViewModel = vm, attachLocalSqlite = false)
+            SingFreeApp(roomViewModel = vm, attachLocalSqlite = false)
         }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage(File(reviewDir, "tablet-lighting.png").absolutePath)
@@ -113,7 +113,7 @@ class OpenKtvScreenshotTest {
             setDestination(RoomDestination.ROOM)
         }
         composeRule.setContent {
-            OpenKtvApp(roomViewModel = vm, attachLocalSqlite = false)
+            SingFreeApp(roomViewModel = vm, attachLocalSqlite = false)
         }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage(File(reviewDir, "tablet-room.png").absolutePath)
@@ -124,7 +124,7 @@ class OpenKtvScreenshotTest {
     fun capturePhoneDark() {
         val vm = RoomViewModel(enableRealtimeTicker = false)
         composeRule.setContent {
-            OpenKtvApp(roomViewModel = vm, attachLocalSqlite = false)
+            SingFreeApp(roomViewModel = vm, attachLocalSqlite = false)
         }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage(File(reviewDir, "phone.png").absolutePath)
@@ -137,7 +137,7 @@ class OpenKtvScreenshotTest {
         composeRule.setContent {
             val base = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(base.density, fontScale = 1.3f)) {
-                OpenKtvApp(roomViewModel = vm, attachLocalSqlite = false)
+                SingFreeApp(roomViewModel = vm, attachLocalSqlite = false)
             }
         }
         composeRule.waitForIdle()
@@ -153,7 +153,7 @@ class OpenKtvScreenshotTest {
         composeRule.setContent {
             val base = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(base.density, fontScale = 1.3f)) {
-                OpenKtvApp(roomViewModel = vm, attachLocalSqlite = false)
+                SingFreeApp(roomViewModel = vm, attachLocalSqlite = false)
             }
         }
         composeRule.waitForIdle()

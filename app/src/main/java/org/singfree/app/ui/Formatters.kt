@@ -1,4 +1,4 @@
-package org.openktv.room.ui
+package org.singfree.app.ui
 
 import java.text.NumberFormat
 import java.util.Locale

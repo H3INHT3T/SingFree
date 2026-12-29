@@ -453,7 +453,7 @@
       "Don't insert uppercase eyebrow kickers above screen titles or modal headers; lead directly with the `Headline Medium` (`26sp`) or `Title Large` (`19sp`) heading.",
       "Don't bury one-tap room actions (`+ Queue`, `Top`, `Vocal: ORIG/INST`, `Key -/+`, `Skip`, menu size-tier add) inside nested confirmation dialogs or full-screen modal players.",
       "Don't hardcode fixed pixel (`px`) font sizes or tight single-line heights (`< 1.3×`) that clip Myanmar Unicode stacked diacritics or break at `1.3×` Android system font scale.",
-      "Don't introduce ad-hoc corner radii outside the `8dp / 10dp / 14dp / 16dp / 24dp / 9999dp` `OpenKtvShapes` and capsule vocabulary."
+      "Don't introduce ad-hoc corner radii outside the `8dp / 10dp / 14dp / 16dp / 24dp / 9999dp` `SingFreeShapes` and capsule vocabulary."
     ]
   }
 }

@@ -1,4 +1,4 @@
-package org.openktv.room.ui.theme
+package org.singfree.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

@@ -328,7 +328,7 @@ SingFree uses a strictly flat, zero-shadow tonal elevation model (`0dp` shadow e
 **The Hairline Boundary Rule.** Adjacent structural panes (`NavigationRail`, primary canvas, `348dp` side pane) and framed summary containers (open room bill footer, pitch stepper capsule, keypad code display, MV preview stage) separate via `1dp` `Slate Hairline` (`#252B34` dark / `#CFD6DF` light) strokes rather than drop shadows.
 
 ## Shapes
-Corner geometry follows a crisp progressive Material 3 scale (`OpenKtvShapes`) that distinguishes structural data cards from tactile pill triggers:
+Corner geometry follows a crisp progressive Material 3 scale (`SingFreeShapes`) that distinguishes structural data cards from tactile pill triggers:
 
 - **Filter & Tag Corners (`8dp` `extraSmall`):** Script filter chips, category filter chips, handwriting suggestion chips, and compact metadata tags.
 - **Badge & Receipt Corners (`10dp` `small`):** Room identifier badge (`R-07`) in the `NavigationRail` header and submitted room order receipt cards.
@@ -405,4 +405,4 @@ Focused `ModalBottomSheet` drawers (`Rail Slate` `#161A1E`, `24dp` top radius, `
 - **Don't** insert uppercase eyebrow kickers above screen titles or modal headers; lead directly with the `Headline Medium` (`26sp`) or `Title Large` (`19sp`) heading.
 - **Don't** bury one-tap room actions (`+ Queue`, `Top`, `Vocal: ORIG/INST`, `Key -/+`, `Skip`, menu size-tier add) inside nested confirmation dialogs or full-screen modal players.
 - **Don't** hardcode fixed pixel (`px`) font sizes or tight single-line heights (`< 1.3×`) that clip Myanmar Unicode stacked diacritics or break at `1.3×` Android system font scale.
-- **Don't** introduce ad-hoc corner radii outside the `8dp / 10dp / 14dp / 16dp / 24dp / 9999dp` `OpenKtvShapes` and capsule vocabulary.
+- **Don't** introduce ad-hoc corner radii outside the `8dp / 10dp / 14dp / 16dp / 24dp / 9999dp` `SingFreeShapes` and capsule vocabulary.

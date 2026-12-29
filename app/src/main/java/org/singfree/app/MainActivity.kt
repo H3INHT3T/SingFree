@@ -1,4 +1,4 @@
-package org.openktv.room
+package org.singfree.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -6,7 +6,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import android.graphics.Color
-import org.openktv.room.ui.OpenKtvApp
+import org.singfree.app.ui.SingFreeApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,7 +16,7 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
         )
         setContent {
-            OpenKtvApp()
+            SingFreeApp()
         }
     }
 }

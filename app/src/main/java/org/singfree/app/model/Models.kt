@@ -1,4 +1,4 @@
-package org.openktv.room.model
+package org.singfree.app.model
 
 enum class UiLanguage(val shortLabel: String, val fullName: String) {
     ENGLISH("EN", "English"),

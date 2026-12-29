@@ -1,4 +1,4 @@
-package org.openktv.room.ui.components
+package org.singfree.app.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -50,7 +50,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.openktv.room.model.Song
+import org.singfree.app.model.Song
 import kotlin.math.abs
 import kotlin.math.hypot
 

@@ -1,4 +1,4 @@
-package org.openktv.room.ui.components
+package org.singfree.app.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -53,13 +53,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.openktv.room.model.AppStrings
-import org.openktv.room.model.EqPreset
-import org.openktv.room.model.PlaybackState
-import org.openktv.room.model.UiLanguage
-import org.openktv.room.model.VocalChannelMode
-import org.openktv.room.ui.formatDuration
-import org.openktv.room.ui.formatPitch
+import org.singfree.app.model.AppStrings
+import org.singfree.app.model.EqPreset
+import org.singfree.app.model.PlaybackState
+import org.singfree.app.model.UiLanguage
+import org.singfree.app.model.VocalChannelMode
+import org.singfree.app.ui.formatDuration
+import org.singfree.app.ui.formatPitch
 
 private val EqBandLabels = listOf("60 Hz", "230 Hz", "910 Hz", "3.6 kHz", "14 kHz")
 

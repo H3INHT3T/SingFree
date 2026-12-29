@@ -1,18 +1,18 @@
-package org.openktv.room.data
+package org.singfree.app.data
 
-import org.openktv.room.model.ArtistCategory
-import org.openktv.room.model.CartLine
-import org.openktv.room.model.LightZone
-import org.openktv.room.model.MenuCategory
-import org.openktv.room.model.MenuItem
-import org.openktv.room.model.PlayedHistoryEntry
-import org.openktv.room.model.QueuedTrack
-import org.openktv.room.model.RgbSwatch
-import org.openktv.room.model.Song
-import org.openktv.room.model.SongCategory
-import org.openktv.room.model.SongLanguage
-import org.openktv.room.model.SubmittedOrder
-import org.openktv.room.model.UnitTier
+import org.singfree.app.model.ArtistCategory
+import org.singfree.app.model.CartLine
+import org.singfree.app.model.LightZone
+import org.singfree.app.model.MenuCategory
+import org.singfree.app.model.MenuItem
+import org.singfree.app.model.PlayedHistoryEntry
+import org.singfree.app.model.QueuedTrack
+import org.singfree.app.model.RgbSwatch
+import org.singfree.app.model.Song
+import org.singfree.app.model.SongCategory
+import org.singfree.app.model.SongLanguage
+import org.singfree.app.model.SubmittedOrder
+import org.singfree.app.model.UnitTier
 
 /**
  * Clean-room synthetic demonstration dataset for offline/demo operation across

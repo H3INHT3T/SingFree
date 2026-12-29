@@ -1,4 +1,4 @@
-package org.openktv.room.data
+package org.singfree.app.data
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject

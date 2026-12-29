@@ -1,4 +1,4 @@
-package org.openktv.room.ui.screens
+package org.singfree.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -51,11 +51,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import org.openktv.room.model.AppStrings
-import org.openktv.room.model.ConnectionMode
-import org.openktv.room.model.LightingPreset
-import org.openktv.room.model.UiLanguage
-import org.openktv.room.ui.RoomUiState
+import org.singfree.app.model.AppStrings
+import org.singfree.app.model.ConnectionMode
+import org.singfree.app.model.LightingPreset
+import org.singfree.app.model.UiLanguage
+import org.singfree.app.ui.RoomUiState
 
 @Composable
 fun LightingControlPane(

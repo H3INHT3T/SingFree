@@ -1,4 +1,4 @@
-package org.openktv.room.ui
+package org.singfree.app.ui
 
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
@@ -70,25 +70,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.openktv.room.data.LocalDatabaseManager
-import org.openktv.room.model.ConnectionMode
-import org.openktv.room.model.RoomDestination
-import org.openktv.room.model.UiLanguage
-import org.openktv.room.model.stringsFor
-import org.openktv.room.ui.components.AudioMixerBottomSheet
-import org.openktv.room.ui.components.CompactPhoneCueBar
-import org.openktv.room.ui.components.ExpandedRoomCueBar
-import org.openktv.room.ui.components.HandwritingSearchSheet
-import org.openktv.room.ui.components.SongNumberKeypadSheet
-import org.openktv.room.ui.components.VideoPreviewSheet
-import org.openktv.room.ui.screens.ArtistsPane
-import org.openktv.room.ui.screens.FoodMenuPane
-import org.openktv.room.ui.screens.LightingControlPane
-import org.openktv.room.ui.screens.OrderTrayAndInvoiceSidePane
-import org.openktv.room.ui.screens.RoomSettingsPane
-import org.openktv.room.ui.screens.SongbookPane
-import org.openktv.room.ui.screens.UpNextQueueSidePane
-import org.openktv.room.ui.theme.OpenKtvTheme
+import org.singfree.app.data.LocalDatabaseManager
+import org.singfree.app.model.ConnectionMode
+import org.singfree.app.model.RoomDestination
+import org.singfree.app.model.UiLanguage
+import org.singfree.app.model.stringsFor
+import org.singfree.app.ui.components.AudioMixerBottomSheet
+import org.singfree.app.ui.components.CompactPhoneCueBar
+import org.singfree.app.ui.components.ExpandedRoomCueBar
+import org.singfree.app.ui.components.HandwritingSearchSheet
+import org.singfree.app.ui.components.SongNumberKeypadSheet
+import org.singfree.app.ui.components.VideoPreviewSheet
+import org.singfree.app.ui.screens.ArtistsPane
+import org.singfree.app.ui.screens.FoodMenuPane
+import org.singfree.app.ui.screens.LightingControlPane
+import org.singfree.app.ui.screens.OrderTrayAndInvoiceSidePane
+import org.singfree.app.ui.screens.RoomSettingsPane
+import org.singfree.app.ui.screens.SongbookPane
+import org.singfree.app.ui.screens.UpNextQueueSidePane
+import org.singfree.app.ui.theme.SingFreeTheme
 
 private data class NavEntry(
     val destination: RoomDestination,
@@ -99,7 +99,7 @@ private data class NavEntry(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OpenKtvApp(
+fun SingFreeApp(
     roomViewModel: RoomViewModel = viewModel(),
     attachLocalSqlite: Boolean = true
 ) {
@@ -188,7 +188,7 @@ fun OpenKtvApp(
         Unit
     }
 
-    OpenKtvTheme(
+    SingFreeTheme(
         darkTheme = state.darkTheme,
         dynamicColor = state.dynamicColor
     ) {
@@ -549,7 +549,7 @@ private fun NavBadgeIcon(entry: NavEntry) {
 @Composable
 private fun CompactRoomTopBar(
     state: RoomUiState,
-    strings: org.openktv.room.model.AppStrings,
+    strings: org.singfree.app.model.AppStrings,
     showRoomBadge: Boolean,
     onOpenQueueOrTray: () -> Unit,
     onCycleLanguage: () -> Unit,
@@ -649,7 +649,7 @@ private fun CompactRoomTopBar(
 private fun PrimaryWorkspaceContent(
     destination: RoomDestination,
     state: RoomUiState,
-    strings: org.openktv.room.model.AppStrings,
+    strings: org.singfree.app.model.AppStrings,
     isExpandedTablet: Boolean,
     viewModel: RoomViewModel,
     onOpenNumberKeypad: () -> Unit,

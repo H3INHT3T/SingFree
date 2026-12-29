@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "org.openktv.room"
+    namespace = "org.singfree.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "org.openktv.room"
+        applicationId = "org.singfree.app"
         minSdk = 26
         targetSdk = 35
         versionCode = 100

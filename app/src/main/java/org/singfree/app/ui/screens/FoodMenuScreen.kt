@@ -1,4 +1,4 @@
-package org.openktv.room.ui.screens
+package org.singfree.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
@@ -52,11 +52,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.openktv.room.model.AppStrings
-import org.openktv.room.model.MenuCategory
-import org.openktv.room.model.MenuItem
-import org.openktv.room.ui.RoomUiState
-import org.openktv.room.ui.formatMmk
+import org.singfree.app.model.AppStrings
+import org.singfree.app.model.MenuCategory
+import org.singfree.app.model.MenuItem
+import org.singfree.app.ui.RoomUiState
+import org.singfree.app.ui.formatMmk
 
 @Composable
 fun FoodMenuPane(

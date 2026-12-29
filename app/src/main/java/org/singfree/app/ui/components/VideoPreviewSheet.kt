@@ -1,4 +1,4 @@
-package org.openktv.room.ui.components
+package org.singfree.app.ui.components
 
 import android.net.Uri
 import android.widget.VideoView
@@ -38,9 +38,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import org.openktv.room.model.ConnectionMode
-import org.openktv.room.model.Song
-import org.openktv.room.ui.formatDuration
+import org.singfree.app.model.ConnectionMode
+import org.singfree.app.model.Song
+import org.singfree.app.ui.formatDuration
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

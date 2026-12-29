@@ -1,4 +1,4 @@
-package org.openktv.room.ui.theme
+package org.singfree.app.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -76,7 +76,7 @@ private val StudioLightColorScheme = lightColorScheme(
     onErrorContainer = LightOnErrorContainer
 )
 
-val OpenKtvShapes = Shapes(
+val SingFreeShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
     small = RoundedCornerShape(10.dp),
     medium = RoundedCornerShape(14.dp),
@@ -85,7 +85,7 @@ val OpenKtvShapes = Shapes(
 )
 
 @Composable
-fun OpenKtvTheme(
+fun SingFreeTheme(
     darkTheme: Boolean = true,
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
@@ -101,8 +101,8 @@ fun OpenKtvTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = OpenKtvTypography,
-        shapes = OpenKtvShapes,
+        typography = SingFreeTypography,
+        shapes = SingFreeShapes,
         content = content
     )
 }
